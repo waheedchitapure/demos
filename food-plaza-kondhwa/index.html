@@ -78,7 +78,8 @@ header::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(2
 header .in{display:flex;align-items:center;justify-content:space-between;height:72px}
 header.shrunk::before{opacity:1}
 header.shrunk{box-shadow:0 8px 30px rgba(0,0,0,.4)}
-.logo{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:900;font-size:1.45rem}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:900;font-size:1.45rem;min-height:44px}
+a[href^="tel:"]:not(.btn){display:inline-flex;align-items:center;min-height:44px}
 .logo svg{width:34px;height:34px}
 nav ul{display:flex;gap:30px;list-style:none;align-items:center}
 nav a.l{font-size:.95rem;color:var(--muted);transition:color 150ms ease;position:relative;display:inline-block;padding:12px 0}

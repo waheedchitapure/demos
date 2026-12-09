@@ -64,7 +64,8 @@ header::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(1
 header .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
 header.shrunk{border-color:var(--line)}
 header.shrunk::before{background:rgba(10,10,11,.92)}
-.logo{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-size:1.5rem;letter-spacing:.04em;text-transform:uppercase}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-size:1.5rem;letter-spacing:.04em;text-transform:uppercase;min-height:44px}
+a[href^="tel:"]:not(.btn){display:inline-flex;align-items:center;min-height:44px}
 .logo i{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--lime);color:#000;font-style:normal;font-size:1.1rem}
 nav ul{display:flex;gap:26px;list-style:none;align-items:center}
 nav a.l{font-size:.95rem;font-weight:500;color:var(--mut);transition:color 150ms ease;position:relative;display:inline-block;padding:12px 0}
