@@ -123,6 +123,18 @@ section{padding-block:clamp(var(--s-8),9vw,var(--s-10));position:relative}
 @keyframes grow{to{transform:scaleX(1)}}
 @supports not (animation-timeline:scroll()){.progress{display:none}}
 
+/* Desktop pointer ring (from dr-tajuddin / waheed-portfolio) */
+.c-ring{
+  position:fixed;top:0;left:0;width:34px;height:34px;
+  border:1.5px solid rgb(184 66 24 / .55);border-radius:50%;
+  pointer-events:none;z-index:240;opacity:0;
+  transform:translate(-50%,-50%) scale(1);
+  transition:opacity 200ms ease,width 220ms var(--ease-out),height 220ms var(--ease-out),border-color 200ms ease,background-color 200ms ease;
+}
+.c-ring.on{opacity:1}
+.c-ring.hot{width:52px;height:52px;border-color:var(--accent);background:rgb(184 66 24 / .08)}
+@media (hover:none),(pointer:coarse){.c-ring{display:none}}
+
 /* Sample banner */
 .banner{
   background:var(--cocoa);color:#fdfaf5;
@@ -300,6 +312,25 @@ section{padding-block:clamp(var(--s-8),9vw,var(--s-10));position:relative}
   font-size:var(--step--1);font-weight:600;line-height:1.3;
 }
 .hero-badge span{display:block;color:#e6d5c1;font-weight:400;font-size:.82rem}
+
+@supports (animation-timeline:view()){
+  .hero-art-wrap{animation:heroDrift linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+  @keyframes heroDrift{to{transform:translateY(-28px) scale(1.03);opacity:.72}}
+}
+.scroll-cue{
+  position:absolute;left:50%;bottom:14px;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
+}
+.scroll-cue i{width:1px;height:24px;background:linear-gradient(var(--accent),transparent);animation:cueDrop 1.8s var(--ease-out) infinite}
+@keyframes cueDrop{0%{transform:scaleY(.3);opacity:.3;transform-origin:top}50%{transform:scaleY(1);opacity:1}100%{transform:scaleY(.3);opacity:.3;transform-origin:bottom}}
+
+.js .reveal-up{
+  opacity:0;transform:translateY(22px);
+  transition:opacity 600ms var(--ease-out),transform 600ms var(--ease-out);
+  transition-delay:calc(var(--d,0) * 65ms);
+}
+.js .reveal-up.is-in{opacity:1;transform:none}
 
 .js .hero [data-in]{
   opacity:0;transform:translateY(14px);
@@ -546,11 +577,14 @@ footer{background:var(--cocoa);color:#efe7dc;padding-block:var(--s-7)}
   }
   .mq-track{animation:none}
   .js .reveal{clip-path:none}
+  .js .reveal-up{opacity:1;transform:none}
+  .c-ring{display:none}
 }
 </style>
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div>
+<div class="c-ring" id="cRing" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="banner" role="note">
@@ -608,8 +642,8 @@ footer{background:var(--cocoa);color:#efe7dc;padding-block:var(--s-7)}
         </h1>
         <p class="hero-sub" data-in style="--i:2">Pick counter items into a WhatsApp basket or configure a custom celebration cake request in seconds.</p>
         <div class="hero-actions" data-in style="--i:3">
-          <a class="btn btn-wa" href="https://wa.me/917767886608?text=Hi%20Western%20Bakery%2C%20I%20would%20like%20to%20enquire%20about%20today%27s%20menu%20or%20cakes." target="_blank" rel="noopener">Order on WhatsApp</a>
-          <a class="btn btn-outline" href="tel:+917767886608">Call +91 77678 86608</a>
+          <a class="btn btn-wa" data-magnetic href="https://wa.me/917767886608?text=Hi%20Western%20Bakery%2C%20I%20would%20like%20to%20enquire%20about%20today%27s%20menu%20or%20cakes." target="_blank" rel="noopener">Order on WhatsApp</a>
+          <a class="btn btn-outline" data-magnetic href="tel:+917767886608">Call +91 77678 86608</a>
         </div>
         <ul class="chips" data-in style="--i:4">
           <li>Custom Cakes</li>
@@ -642,6 +676,7 @@ footer{background:var(--cocoa);color:#efe7dc;padding-block:var(--s-7)}
         </div>
       </div>
     </div>
+    <div class="scroll-cue" aria-hidden="true"><span>Scroll</span><i></i></div>
   </section>
 
   <div class="mq-wrap" aria-hidden="true">
@@ -1168,8 +1203,12 @@ footer{background:var(--cocoa);color:#efe7dc;padding-block:var(--s-7)}
     stepRows.forEach(r => stepIo.observe(r));
   }
 
-  // Gallery clip-path reveal
-  const revealEls = document.querySelectorAll('.reveal');
+  // Gallery clip-path & section reveal-up
+  document.querySelectorAll('.menu-item, .builder-card, .trust-item, .faq-item').forEach((el, idx) => {
+    el.classList.add('reveal-up');
+    el.style.setProperty('--d', String(idx % 4));
+  });
+  const revealEls = document.querySelectorAll('.reveal, .reveal-up');
   if ('IntersectionObserver' in window && revealEls.length) {
     const revIo = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -1178,10 +1217,44 @@ footer{background:var(--cocoa);color:#efe7dc;padding-block:var(--s-7)}
           revIo.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.2, rootMargin: '0px 0px -10% 0px' });
+    }, { threshold: 0.14, rootMargin: '0px 0px -6% 0px' });
     revealEls.forEach(el => revIo.observe(el));
   } else {
     revealEls.forEach(el => el.classList.add('is-in'));
+  }
+
+  // Desktop pointer ring & magnetic buttons
+  const finePointer = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const ring = document.getElementById('cRing');
+  if (finePointer && !reducedMotion && ring) {
+    let tx = -100, ty = -100, cx = -100, cy = -100, rafId = 0;
+    const tick = () => {
+      cx += (tx - cx) * 0.2;
+      cy += (ty - cy) * 0.2;
+      ring.style.left = cx + 'px';
+      ring.style.top = cy + 'px';
+      if (Math.abs(tx - cx) > 0.2 || Math.abs(ty - cy) > 0.2) rafId = requestAnimationFrame(tick);
+      else rafId = 0;
+    };
+    window.addEventListener('pointermove', (e) => {
+      tx = e.clientX; ty = e.clientY;
+      ring.classList.add('on');
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    }, { passive: true });
+    document.querySelectorAll('a, button, .menu-item').forEach(el => {
+      el.addEventListener('pointerenter', () => ring.classList.add('hot'));
+      el.addEventListener('pointerleave', () => ring.classList.remove('hot'));
+    });
+    document.querySelectorAll('[data-magnetic]').forEach(btn => {
+      btn.addEventListener('pointermove', (e) => {
+        const r = btn.getBoundingClientRect();
+        const dx = (e.clientX - (r.left + r.width / 2)) * 0.16;
+        const dy = (e.clientY - (r.top + r.height / 2)) * 0.22;
+        btn.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px)';
+      });
+      btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
+    });
   }
 
   // Hide floating WhatsApp when cake form is visible
