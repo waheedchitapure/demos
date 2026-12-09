@@ -10,9 +10,11 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Fitness Curve | Gym in Wanowrie, Pune">
 <meta property="og:description" content="Train smarter, bend the curve. Gym near Salunke Vihar Road, Wanowrie, Pune.">
+<meta property="og:site_name" content="Fitness Curve">
+<meta property="og:locale" content="en_IN">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -30,10 +32,11 @@
 </script>
 <style>
 :root{
-  --bg:#f6f3ec; --ink:#15112e; --muted:#5d5878; --violet:#6a2bff; --violet-d:#4a14d6; --lime:#c9ff3b;
-  --card:#ffffff; --line:rgba(21,17,46,.1); --r:28px;
-  --font:"Outfit","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
-  --ease:cubic-bezier(.2,.8,.2,1);
+  color-scheme:light;
+  --bg:#f6f3ec; --ink:#15112e; --muted:#58537a; --violet:#6a2bff; --violet-d:#4a14d6; --lime:#c9ff3b;
+  --card:#ffffff; --line:rgba(21,17,46,.12); --r:28px; --r1:16px; --r2:28px; --r3:44px;
+  --font:"Bricolage Grotesque","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  --ease:cubic-bezier(.23,1,.32,1);--ease2:cubic-bezier(.16,1,.3,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:90px}
@@ -48,36 +51,41 @@ button,input,select,textarea{font:inherit;color:inherit}
 section{padding:clamp(64px,9vw,120px) 0;position:relative}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--violet)}
 .eyebrow::before{content:"";width:28px;height:10px;border-radius:99px;background:var(--lime);border:2px solid var(--ink)}
-h1,h2,h3{line-height:1.02;letter-spacing:-.03em;font-weight:800}
+h1,h2,h3{line-height:1.02;letter-spacing:-.03em;font-weight:800;text-wrap:balance}
+p{text-wrap:pretty}
 h2{font-size:clamp(2.1rem,5vw,3.6rem);margin:14px 0 16px}
 .lead{color:var(--muted);max-width:56ch;font-size:1.1rem}
 .head{margin-bottom:48px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 28px;border-radius:99px;font-weight:700;text-decoration:none;border:2px solid var(--ink);cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .3s;background:var(--ink);color:#fff;font-size:1rem;min-height:52px}
-.btn:hover{transform:translateY(-3px);box-shadow:0 8px 0 var(--lime)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 28px;border-radius:99px;font-weight:700;text-decoration:none;border:2px solid var(--ink);cursor:pointer;transition:transform 160ms var(--ease),box-shadow 200ms var(--ease),background-color 150ms ease;background:var(--ink);color:#fff;font-size:1rem;min-height:52px}
 .btn.alt{background:var(--lime);color:var(--ink)}
-.btn.alt:hover{box-shadow:0 8px 0 var(--ink)}
 .btn.ghost{background:transparent;color:var(--ink)}
-.btn.ghost:hover{box-shadow:0 8px 0 var(--violet)}
-.btn.sm{padding:11px 20px;min-height:44px;font-size:.92rem}
+.btn.sm{padding:11px 20px;min-height:44px;font-size:.95rem}
+@media(hover:hover) and (pointer:fine){
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--lime)}
+.btn.alt:hover{box-shadow:0 6px 0 var(--ink)}
+.btn.ghost:hover{box-shadow:0 6px 0 var(--violet)}
+}
+.btn:active{transform:scale(.97);box-shadow:none}
 
 /* banner + header */
 .banner{background:var(--ink);color:#e9e6ff;text-align:center;font-size:.82rem;padding:8px 16px;line-height:1.35}
 .banner b{color:var(--lime);font-weight:600}
-header{position:sticky;top:0;z-index:100;transition:padding .35s var(--ease),background .35s,box-shadow .35s;padding:22px 0;background:rgba(246,243,236,.0)}
-header.shrink{padding:10px 0;background:rgba(246,243,236,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+header{position:sticky;top:0;z-index:100;padding:14px 0;box-shadow:0 1px 0 transparent;transition:box-shadow 200ms ease}
+header::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(246,243,236,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;transition:opacity 200ms ease}
+header.shrink{box-shadow:0 1px 0 var(--line)}
+header.shrink::before{opacity:1}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.35rem;letter-spacing:-.04em;text-decoration:none}
-.logo svg{width:38px;height:38px;transition:transform .35s var(--ease)}
-header.shrink .logo svg{transform:scale(.86)}
+.logo svg{width:38px;height:38px}
 .menu{display:flex;gap:6px;list-style:none;align-items:center}
-.menu a{text-decoration:none;font-weight:600;font-size:.95rem;padding:9px 14px;border-radius:99px;transition:background .25s}
-.menu a:hover{background:rgba(106,43,255,.1)}
+.menu a{text-decoration:none;font-weight:600;font-size:1rem;padding:12px 14px;border-radius:99px;transition:background-color 150ms ease}
+@media(hover:hover) and (pointer:fine){.menu a:hover{background:rgba(106,43,255,.1)}}
 .burger{display:none;width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:var(--lime);cursor:pointer;position:relative}
-.burger span{position:absolute;left:12px;right:12px;height:2.5px;background:var(--ink);border-radius:2px;transition:.3s var(--ease)}
-.burger span:nth-child(1){top:16px}.burger span:nth-child(2){top:22px}.burger span:nth-child(3){top:28px}
-.burger[aria-expanded=true] span:nth-child(1){top:22px;transform:rotate(45deg)}
+.burger span{position:absolute;left:12px;right:12px;top:21px;height:2.5px;background:var(--ink);border-radius:2px;transition:transform 220ms var(--ease),opacity 150ms ease}
+.burger span:nth-child(1){transform:translateY(-6px)}.burger span:nth-child(3){transform:translateY(6px)}
+.burger[aria-expanded=true] span:nth-child(1){transform:rotate(45deg)}
 .burger[aria-expanded=true] span:nth-child(2){opacity:0}
-.burger[aria-expanded=true] span:nth-child(3){top:22px;transform:rotate(-45deg)}
+.burger[aria-expanded=true] span:nth-child(3){transform:rotate(-45deg)}
 
 /* hero */
 .hero{padding-top:clamp(30px,5vw,60px);padding-bottom:clamp(70px,8vw,110px);overflow:hidden}
@@ -85,7 +93,7 @@ header.shrink .logo svg{transform:scale(.86)}
 .hero h1{font-size:clamp(2.6rem,6.4vw,5.6rem);margin:20px 0 22px}
 .hero h1 .hl{position:relative;display:inline-block;white-space:nowrap;color:var(--violet)}
 .hero h1 .hl svg{position:absolute;left:-2%;bottom:-.14em;width:104%;height:.3em;overflow:visible}
-.hero h1 .hl path{stroke:var(--lime);stroke-width:14;fill:none;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.4s .6s var(--ease) forwards}
+.hero h1 .hl path{stroke:var(--lime);stroke-width:14;fill:none;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw .8s .5s var(--ease2) forwards}
 .hero h1 .hl em{position:relative;z-index:1;font-style:normal}
 .hero .lead{font-size:1.2rem;margin-bottom:34px}
 .cta-row{display:flex;flex-wrap:wrap;gap:14px}
@@ -94,20 +102,17 @@ header.shrink .logo svg{transform:scale(.86)}
 .chip:nth-child(2){background:var(--lime)}.chip:nth-child(3){background:var(--violet);color:#fff;border-color:var(--violet)}
 .art{position:relative;aspect-ratio:1/1.02;width:100%}
 .art svg.main{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.blob{fill:var(--violet);animation:morph 9s ease-in-out infinite alternate;transform-origin:50% 50%}
-.curve-line{fill:none;stroke:var(--lime);stroke-width:18;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.2s .3s var(--ease) forwards}
-.curve-line.b{stroke:var(--ink);stroke-width:5;animation-delay:.7s}
-.float{animation:bob 6s ease-in-out infinite}
-.float.d{animation-delay:-3s;animation-duration:7.5s}
-.ring{fill:none;stroke:var(--ink);stroke-width:4;transform-origin:center;animation:spin 24s linear infinite}
-.tag{position:absolute;background:#fff;border:2px solid var(--ink);border-radius:20px;padding:12px 18px;font-weight:700;box-shadow:6px 6px 0 var(--ink);font-size:.95rem;line-height:1.25}
+.blob{fill:var(--violet)}
+.curve-line{fill:none;stroke:var(--lime);stroke-width:18;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 1s .2s var(--ease2) forwards}
+.curve-line.b{stroke:var(--ink);stroke-width:5;animation-delay:.4s}
+.ring{fill:none;stroke:var(--ink);stroke-width:4}
+.tag{position:absolute;background:#fff;border:2px solid var(--ink);border-radius:var(--r1);padding:12px 18px;font-weight:700;box-shadow:6px 6px 0 var(--ink);font-size:.95rem;line-height:1.25}
 .tag small{display:block;font-weight:500;color:var(--muted);font-size:.78rem}
 .tag.t1{left:-2%;bottom:12%}.tag.t2{right:0;top:6%;background:var(--lime)}
 .bg-curve{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:90px;z-index:0}
 @keyframes draw{to{stroke-dashoffset:0}}
-@keyframes bob{50%{transform:translateY(-14px)}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes morph{0%{transform:scale(1) rotate(0)}100%{transform:scale(1.05) rotate(6deg)}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hv{animation:up .6s var(--ease2) both;animation-delay:var(--d,0s)}
 
 /* marquee */
 .mq-wrap{overflow:hidden;padding:18px 0}
@@ -116,22 +121,18 @@ header.shrink .logo svg{transform:scale(.86)}
 .track span{display:flex;align-items:center;gap:48px;white-space:nowrap}
 .track i{width:18px;height:18px;border-radius:50%;background:var(--lime);display:inline-block}
 @keyframes slide{to{transform:translateX(-50%)}}
+.marquee.off .track{animation-play-state:paused}
 
 /* programs */
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.card{background:var(--card);border:2px solid var(--ink);border-radius:var(--r);padding:30px;position:relative;overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
-.card:hover{transform:translateY(-6px);box-shadow:8px 10px 0 var(--ink)}
-.card .ico{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;margin-bottom:22px;background:var(--lime);border:2px solid var(--ink)}
-.card:nth-child(3n+2) .ico{background:var(--violet)}
-.card:nth-child(3n+2) .ico svg{stroke:#fff}
-.card:nth-child(3n) .ico{background:#ffd9f0}
-.ico svg{width:32px;height:32px;stroke:var(--ink);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:var(--r2);padding:30px;position:relative;overflow:hidden;transition:transform 200ms var(--ease),box-shadow 200ms var(--ease)}
+@media(hover:hover) and (pointer:fine){.card:hover{transform:translateY(-2px);box-shadow:6px 8px 0 var(--ink)}}
 .card h3{font-size:1.5rem;margin-bottom:10px}
 .card p{color:var(--muted);font-size:1rem}
 .card .lv{display:inline-block;margin-top:18px;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:99px;background:var(--bg);border:1.5px solid var(--line)}
 
 /* calc */
-.calc-sec{background:var(--violet);color:#fff;border-radius:48px;margin:0 clamp(8px,2vw,28px);overflow:hidden}
+.calc-sec{background:var(--violet);color:#fff;border-radius:var(--r3);margin:0 clamp(8px,2vw,28px);overflow:hidden}
 .calc-sec .eyebrow{color:var(--lime)}
 .calc-sec .eyebrow::before{border-color:#fff}
 .calc-sec .lead{color:#dcd2ff}
@@ -140,16 +141,17 @@ header.shrink .logo svg{transform:scale(.86)}
 .panel{background:#fff;color:var(--ink);border-radius:var(--r);padding:30px;border:2px solid var(--ink);box-shadow:10px 10px 0 var(--lime);position:relative;z-index:1}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 label{display:block;font-weight:600;font-size:.9rem;margin-bottom:6px}
-input,select,textarea{width:100%;padding:13px 16px;border:2px solid var(--ink);border-radius:16px;background:var(--bg);min-height:50px}
+input,select,textarea{width:100%;padding:13px 16px;border:2px solid var(--ink);border-radius:var(--r1);background:var(--bg);min-height:50px}
 input:focus,select:focus,textarea:focus{outline:3px solid var(--violet);outline-offset:2px;background:#fff}
 .full{grid-column:1/-1}
+.result[hidden]{display:none}
 .result{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.res{background:var(--bg);border-radius:20px;padding:18px;border:2px solid var(--line)}
+.res{background:var(--bg);border-radius:var(--r1);padding:18px;border:2px solid var(--line)}
 .res b{display:block;font-size:2.1rem;letter-spacing:-.03em;line-height:1.1}
 .res span{font-size:.82rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
 .res em{display:block;font-style:normal;font-weight:700;color:var(--violet);margin-top:4px;font-size:.95rem}
 .bar{height:12px;border-radius:99px;background:linear-gradient(90deg,#7fb2ff 0 18.5%,#8ee27a 18.5% 25%,#ffd34d 25% 30%,#ff8a5c 30% 100%);position:relative;margin-top:12px;grid-column:1/-1;border:2px solid var(--ink)}
-.bar i{position:absolute;top:-8px;width:8px;height:28px;border-radius:4px;background:var(--ink);left:0;transition:left .7s var(--ease);transform:translateX(-50%)}
+.bar i{position:absolute;top:-8px;left:-4px;width:8px;height:28px;border-radius:4px;background:var(--ink);transition:transform 500ms var(--ease)}
 .note{font-size:.84rem;color:var(--muted);margin-top:16px;grid-column:1/-1}
 .err{color:#c0123c;font-weight:600;font-size:.9rem;margin-top:12px;min-height:1.2em}
 
@@ -166,20 +168,19 @@ td .pl.v{background:#e8dcff}
 
 /* plans */
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
-.plan{background:#fff;border:2px solid var(--ink);border-radius:36px;padding:34px 30px;display:flex;flex-direction:column;transition:transform .4s var(--ease)}
-.plan:hover{transform:translateY(-6px)}
+.plan{background:#fff;border:2px solid var(--ink);border-radius:var(--r2);padding:34px 30px;display:flex;flex-direction:column;transition:transform 200ms var(--ease)}
+@media(hover:hover) and (pointer:fine){.plan:hover{transform:translateY(-2px)}}
 .plan.pop{background:var(--ink);color:#fff;position:relative}
 .plan.pop .badge{position:absolute;top:-16px;right:26px;background:var(--lime);color:var(--ink);font-weight:800;padding:6px 16px;border-radius:99px;font-size:.8rem;border:2px solid var(--ink);letter-spacing:.06em;text-transform:uppercase}
 .plan h3{font-size:1.7rem}
-.price{margin:18px 0;font-size:1.25rem;font-weight:700;padding:14px 18px;border-radius:18px;background:var(--bg);color:var(--ink);border:2px dashed var(--violet)}
+.price{margin:18px 0;font-size:1.25rem;font-weight:700;padding:14px 18px;border-radius:var(--r1);background:var(--bg);color:var(--ink);border:2px dashed var(--violet)}
 .plan ul{list-style:none;margin:6px 0 28px;display:grid;gap:12px;flex:1}
 .plan li{display:flex;gap:12px;align-items:flex-start;font-size:.98rem}
 .plan li::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:50%;background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 7' fill='none' stroke='%2315112e' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
 
 /* gallery */
 .gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;gap:16px}
-.tile{border-radius:28px;border:2px solid var(--ink);position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:16px;font-weight:700;font-size:.88rem;transition:transform .4s var(--ease)}
-.tile:hover{transform:scale(1.02) rotate(-.6deg)}
+.tile{border-radius:var(--r2);border:2px solid var(--ink);position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:16px;font-weight:700;font-size:.9rem}
 .tile svg{position:absolute;inset:0;width:100%;height:100%}
 .tile span{position:relative;background:#fff;border:2px solid var(--ink);padding:4px 12px;border-radius:99px}
 .tile:nth-child(1){grid-column:span 2;grid-row:span 2;background:var(--violet)}
@@ -194,49 +195,48 @@ td .pl.v{background:#e8dcff}
 /* why / stats */
 .why{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .why div{padding:26px;border-radius:var(--r);background:#fff;border:2px solid var(--ink)}
-.why b{display:block;font-size:1.25rem;margin:10px 0 6px;letter-spacing:-.02em}
+.why b{display:block;font-size:1.3rem;margin:0 0 6px;letter-spacing:-.02em}
 .why p{color:var(--muted);font-size:.95rem}
 .why .n{font-size:.85rem;font-weight:800;color:var(--violet);letter-spacing:.1em}
 
 /* trial form */
-.trial{background:var(--lime);border:2px solid var(--ink);border-radius:48px;padding:clamp(28px,5vw,60px);display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;position:relative;overflow:hidden}
-.trial .art2{position:absolute;right:-80px;bottom:-80px;width:340px;opacity:.5;pointer-events:none}
+.trial{background:var(--lime);border:2px solid var(--ink);border-radius:var(--r3);padding:clamp(28px,5vw,60px);display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;position:relative;overflow:hidden}
+.trial .art2{position:absolute;right:-80px;bottom:-80px;width:340px;opacity:.2;pointer-events:none}
 .trial form{background:#fff;border:2px solid var(--ink);border-radius:var(--r);padding:28px;display:grid;gap:16px;position:relative}
 .trial textarea{min-height:90px;resize:vertical}
 .small{font-size:.82rem;color:var(--muted)}
 
 /* FAQ */
 .faq{max-width:820px;margin-inline:auto;display:grid;gap:14px}
-.faq details{background:#fff;border:2px solid var(--ink);border-radius:24px;overflow:hidden;transition:background .3s}
+.faq details{background:#fff;border:2px solid var(--ink);border-radius:var(--r2);overflow:hidden;transition:background-color 200ms ease}
 .faq details[open]{background:#f1eaff}
 .faq summary{list-style:none;cursor:pointer;padding:20px 26px;font-weight:700;font-size:1.1rem;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:60px}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";flex:none;width:36px;height:36px;border-radius:50%;background:var(--lime);border:2px solid var(--ink);display:grid;place-items:center;font-size:1.4rem;line-height:1;transition:transform .35s var(--ease)}
+.faq summary::after{content:"+";flex:none;width:36px;height:36px;border-radius:50%;background:var(--lime);border:2px solid var(--ink);display:grid;place-items:center;font-size:1.4rem;line-height:1;transition:transform 250ms var(--ease)}
 .faq details[open] summary::after{transform:rotate(135deg)}
 .faq .ans{padding:0 26px 22px;color:var(--muted)}
 
 /* contact */
 .contact{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px}
-.info{background:var(--ink);color:#fff;border-radius:36px;padding:34px;display:flex;flex-direction:column;gap:18px}
+.info{background:var(--ink);color:#fff;border-radius:var(--r2);padding:34px;display:flex;flex-direction:column;gap:18px}
 .info h3{font-size:1.8rem}
 .info p{color:#cfc9ee}
 .info a.big{font-size:1.7rem;font-weight:800;color:var(--lime);text-decoration:none;letter-spacing:-.02em}
 .info .btn{border-color:#fff}
-.map{border-radius:36px;overflow:hidden;border:2px solid var(--ink);min-height:380px;background:#e8dcff}
+.map{border-radius:var(--r2);overflow:hidden;border:2px solid var(--ink);min-height:380px;background:#e8dcff}
 .map iframe{width:100%;height:100%;min-height:380px;border:0;display:block}
 
 footer{padding:40px 0 110px;border-top:2px solid var(--ink);margin-top:80px}
 .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:.9rem;color:var(--muted)}
 
 /* floating wa */
-.wa{position:fixed;right:18px;bottom:18px;z-index:90;width:62px;height:62px;border-radius:50%;background:#25d366;border:2px solid var(--ink);display:grid;place-items:center;box-shadow:4px 4px 0 var(--ink);transition:transform .3s var(--ease)}
-.wa:hover{transform:scale(1.08) rotate(-6deg)}
+.wa{position:fixed;right:18px;bottom:18px;z-index:90;width:60px;height:60px;border-radius:50%;background:#25d366;border:2px solid var(--ink);display:grid;place-items:center;box-shadow:4px 4px 0 var(--ink);transition:transform 160ms var(--ease)}
+@media(hover:hover) and (pointer:fine){.wa:hover{transform:scale(1.06)}}
+.wa:active{transform:scale(.95)}
 .wa svg{width:32px;height:32px;fill:#fff}
-.wa::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid #25d366;animation:ping 2.4s infinite}
-@keyframes ping{0%{transform:scale(.9);opacity:.8}100%{transform:scale(1.4);opacity:0}}
 
 /* reveal */
-.rv{opacity:0;transform:translateY(34px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
+.rv{opacity:0;transform:translateY(14px);transition:opacity 500ms var(--ease2),transform 500ms var(--ease2);transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
 .no-js .rv{opacity:1;transform:none}
 
@@ -252,8 +252,8 @@ footer{padding:40px 0 110px;border-top:2px solid var(--ink);margin-top:80px}
 }
 @media (max-width:820px){
   .burger{display:block}
-  .menu{position:fixed;inset:0 0 auto 0;top:0;padding:110px 24px 34px;background:var(--bg);flex-direction:column;align-items:stretch;gap:6px;transform:translateY(-105%);transition:transform .5s var(--ease);border-radius:0 0 36px 36px;border-bottom:2px solid var(--ink);z-index:-1;box-shadow:0 20px 40px rgba(21,17,46,.15)}
-  .menu.open{transform:none}
+  .menu{position:fixed;inset:0 0 auto 0;top:0;padding:110px 24px 34px;background:var(--bg);flex-direction:column;align-items:stretch;gap:6px;transform:translateY(-105%);transition:transform 300ms var(--ease),visibility 0s 300ms;border-radius:0 0 var(--r2) var(--r2);border-bottom:2px solid var(--ink);z-index:-1;box-shadow:0 20px 40px rgba(21,17,46,.15);visibility:hidden}
+  .menu.open{transform:none;visibility:visible;transition:transform 300ms var(--ease),visibility 0s}
   .menu a{font-size:1.4rem;font-weight:700;padding:14px 18px;display:block}
   .burger{z-index:3}
   .nav .logo{z-index:3}
@@ -262,7 +262,7 @@ footer{padding:40px 0 110px;border-top:2px solid var(--ink);margin-top:80px}
   body{font-size:16px}
   .grid3,.plans,.why{grid-template-columns:1fr}
   .fields,.result{grid-template-columns:1fr}
-  .calc-sec{border-radius:32px}
+  .calc-sec{border-radius:var(--r2)}
   .tag.t1{left:0;bottom:2%}.tag.t2{right:0}
   .tag{padding:9px 13px;font-size:.85rem;box-shadow:4px 4px 0 var(--ink)}
   .panel,.trial form{padding:22px}
@@ -271,7 +271,7 @@ footer{padding:40px 0 110px;border-top:2px solid var(--ink);margin-top:80px}
   .gal{grid-auto-rows:110px}
 }
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .rv{opacity:1;transform:none}
   .curve-line,.hero h1 .hl path{stroke-dashoffset:0}
 }
@@ -306,16 +306,16 @@ footer{padding:40px 0 110px;border-top:2px solid var(--ink);margin-top:80px}
 <section class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow rv">Gym in Wanowrie, Pune</span>
-      <h1 class="rv" style="--d:.08s">Bend the <span class="hl"><em>curve.</em><svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M5 20 C60 2, 120 30, 170 14 S260 4, 295 16"/></svg></span><br>Own the climb.</h1>
-      <p class="lead rv" style="--d:.16s">Strength, cardio and group classes with coaching that meets you where you are. Walk in near Salunke Vihar Road and start your own curve.</p>
-      <div class="cta-row rv" style="--d:.24s">
+      <span class="eyebrow hv">Gym in Wanowrie, Pune</span>
+      <h1 class="hv" style="--d:.08s">Bend the <span class="hl"><em>curve.</em><svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M5 20 C60 2, 120 30, 170 14 S260 4, 295 16"/></svg></span><br>Own the climb.</h1>
+      <p class="lead hv" style="--d:.16s">Strength, cardio and group classes with coaching that meets you where you are. Walk in near Salunke Vihar Road and start your own curve.</p>
+      <div class="cta-row hv" style="--d:.24s">
         <a class="btn alt" href="#trial">Book a free trial</a>
         <a class="btn ghost" href="tel:+919075172194">Call +91 90751 72194</a>
       </div>
-      <div class="chips rv" style="--d:.32s"><span class="chip">Strength</span><span class="chip">Cardio</span><span class="chip">Group classes</span></div>
+      <div class="chips hv" style="--d:.32s"><span class="chip">Strength</span><span class="chip">Cardio</span><span class="chip">Group classes</span></div>
     </div>
-    <div class="art rv" style="--d:.2s" aria-hidden="true">
+    <div class="art hv" style="--d:.2s" aria-hidden="true">
       <svg class="main" viewBox="0 0 500 510">
         <g class="float"><path class="blob" d="M250 20 C380 10 470 100 465 240 C460 380 370 490 240 485 C110 480 30 380 38 250 C46 120 120 30 250 20Z"/></g>
         <circle class="ring" cx="250" cy="250" r="205" stroke-dasharray="4 14" stroke-linecap="round"/>
@@ -339,14 +339,14 @@ footer{padding:40px 0 110px;border-top:2px solid var(--ink);margin-top:80px}
 
 <section id="programs">
   <div class="wrap">
-    <div class="head"><span class="eyebrow rv">Programs</span><h2 class="rv">Pick your kind of hard.</h2><p class="lead rv">Generic program outlines. The gym will confirm the exact classes and equipment before launch.</p></div>
+    <div class="head"><span class="eyebrow">Programs</span><h2>Pick your kind of hard.</h2><p class="lead">Generic program outlines. The gym will confirm the exact classes and equipment before launch.</p></div>
     <div class="grid3">
-      <article class="card rv"><div class="ico"><svg viewBox="0 0 32 32"><path d="M3 16h26M7 9v14M25 9v14M11 6v20M21 6v20"/></svg></div><h3>Strength Training</h3><p>Free weights and machines with guided progression, from first lift to heavier numbers.</p><span class="lv">All levels</span></article>
-      <article class="card rv" style="--d:.08s"><div class="ico"><svg viewBox="0 0 32 32"><path d="M16 28S4 20 4 12a6.5 6.5 0 0112-3 6.5 6.5 0 0112 3c0 8-12 16-12 16z"/></svg></div><h3>Cardio &amp; Conditioning</h3><p>Build stamina and burn energy with treadmill, cycle and circuit-style work.</p><span class="lv">All levels</span></article>
-      <article class="card rv" style="--d:.16s"><div class="ico"><svg viewBox="0 0 32 32"><circle cx="11" cy="10" r="4"/><circle cx="23" cy="10" r="4"/><path d="M3 27c0-5 4-8 8-8s8 3 8 8M17 20c2-1 4-1 6-1 4 0 6 3 6 8"/></svg></div><h3>Group Classes</h3><p>Energetic coached sessions with a crowd that keeps you showing up. Class list to be confirmed.</p><span class="lv">Placeholder</span></article>
-      <article class="card rv"><div class="ico"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="6"/><circle cx="16" cy="16" r="1"/></svg></div><h3>Personal Coaching</h3><p>One-to-one attention and a plan built around your goal, schedule and starting point.</p><span class="lv">By appointment</span></article>
-      <article class="card rv" style="--d:.08s"><div class="ico"><svg viewBox="0 0 32 32"><path d="M4 22c4-10 8-10 12 0s8 10 12 0"/><path d="M4 12c4-8 8-8 12 0s8 8 12 0"/></svg></div><h3>Mobility &amp; Stretch</h3><p>Move better, recover faster and keep joints happy with guided flexibility work.</p><span class="lv">All levels</span></article>
-      <article class="card rv" style="--d:.16s"><div class="ico"><svg viewBox="0 0 32 32"><path d="M5 26V14M13 26V8M21 26V17M29 26V4"/></svg></div><h3>Weight Goals</h3><p>Fat loss or muscle gain programs with simple habit tracking. Diet guidance details to be confirmed.</p><span class="lv">Goal based</span></article>
+      <article class="card"><h3>Strength Training</h3><p>Free weights and machines with guided progression, from first lift to heavier numbers.</p><span class="lv">All levels</span></article>
+      <article class="card" style="--d:.08s"><h3>Cardio &amp; Conditioning</h3><p>Build stamina and burn energy with treadmill, cycle and circuit-style work.</p><span class="lv">All levels</span></article>
+      <article class="card" style="--d:.16s"><h3>Group Classes</h3><p>Energetic coached sessions with a crowd that keeps you showing up. Class list to be confirmed.</p><span class="lv">Placeholder</span></article>
+      <article class="card"><h3>Personal Coaching</h3><p>One-to-one attention and a plan built around your goal, schedule and starting point.</p><span class="lv">By appointment</span></article>
+      <article class="card" style="--d:.08s"><h3>Mobility &amp; Stretch</h3><p>Move better, recover faster and keep joints happy with guided flexibility work.</p><span class="lv">All levels</span></article>
+      <article class="card" style="--d:.16s"><h3>Weight Goals</h3><p>Fat loss or muscle gain programs with simple habit tracking. Diet guidance details to be confirmed.</p><span class="lv">Goal based</span></article>
     </div>
   </div>
 </section>
@@ -355,11 +355,11 @@ footer{padding:40px 0 110px;border-top:2px solid var(--ink);margin-top:80px}
   <svg class="calc-deco" viewBox="0 0 400 400" aria-hidden="true"><path d="M20 340 C100 40 220 60 240 200 S340 330 390 60" fill="none" stroke="#c9ff3b" stroke-width="28" stroke-linecap="round"/></svg>
   <div class="wrap calc-grid">
     <div>
-      <span class="eyebrow rv">Quick check</span>
-      <h2 class="rv">Know your starting point.</h2>
-      <p class="lead rv">Enter a few numbers to see a rough BMI and an estimate of daily calories. A coach can help you make sense of it in person.</p>
+      <span class="eyebrow">Quick check</span>
+      <h2>Know your starting point.</h2>
+      <p class="lead">Enter a few numbers to see a rough BMI and an estimate of daily calories. A coach can help you make sense of it in person.</p>
     </div>
-    <div class="panel rv" style="--d:.1s">
+    <div class="panel" style="--d:.1s">
       <form id="calc" novalidate>
         <div class="fields">
           <div><label for="c-age">Age (years)</label><input id="c-age" type="number" inputmode="numeric" min="14" max="90" placeholder="e.g. 28" required></div>
@@ -384,8 +384,8 @@ footer{padding:40px 0 110px;border-top:2px solid var(--ink);margin-top:80px}
 
 <section id="schedule">
   <div class="wrap">
-    <div class="head"><span class="eyebrow rv">Weekly schedule</span><h2 class="rv">A rhythm you can plan around.</h2><p class="lead rv">Placeholder timetable. Real class names and timings will be supplied by the gym.</p></div>
-    <div class="tablewrap rv" tabindex="0" role="region" aria-label="Weekly schedule table, scrolls sideways on small screens">
+    <div class="head"><span class="eyebrow">Weekly schedule</span><h2>A rhythm you can plan around.</h2><p class="lead">Placeholder timetable. Real class names and timings will be supplied by the gym.</p></div>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Weekly schedule table, scrolls sideways on small screens">
       <table>
         <caption class="sr" style="position:absolute;left:-9999px">Sample weekly class schedule</caption>
         <thead><tr><th scope="col">Time</th><th scope="col">Mon</th><th scope="col">Tue</th><th scope="col">Wed</th><th scope="col">Thu</th><th scope="col">Fri</th><th scope="col">Sat</th></tr></thead>
@@ -403,37 +403,37 @@ footer{padding:40px 0 110px;border-top:2px solid var(--ink);margin-top:80px}
 <section id="why" style="padding-top:0">
   <div class="wrap">
     <div class="why">
-      <div class="rv"><span class="n">01</span><b>Coach-led</b><p>Guidance on form and plans, not just open equipment.</p></div>
-      <div class="rv" style="--d:.07s"><span class="n">02</span><b>All levels</b><p>A welcoming floor for first-timers and regulars.</p></div>
-      <div class="rv" style="--d:.14s"><span class="n">03</span><b>Goal focused</b><p>Fat loss, strength, stamina or simply feeling better.</p></div>
-      <div class="rv" style="--d:.21s"><span class="n">04</span><b>Easy to reach</b><p>Near Salunke Vihar Road in Wanowrie, Pune.</p></div>
+      <div><b>Coach-led</b><p>Guidance on form and plans, not just open equipment.</p></div>
+      <div style="--d:.07s"><b>All levels</b><p>A welcoming floor for first-timers and regulars.</p></div>
+      <div style="--d:.14s"><b>Goal focused</b><p>Fat loss, strength, stamina or simply feeling better.</p></div>
+      <div style="--d:.21s"><b>Easy to reach</b><p>Near Salunke Vihar Road in Wanowrie, Pune.</p></div>
     </div>
   </div>
 </section>
 
 <section id="plans">
   <div class="wrap">
-    <div class="head"><span class="eyebrow rv">Membership</span><h2 class="rv">Plans that fit your pace.</h2><p class="lead rv">Plan names and inclusions are placeholders. Prices are not published here, so ask on WhatsApp.</p></div>
+    <div class="head"><span class="eyebrow">Membership</span><h2>Plans that fit your pace.</h2><p class="lead">Plan names and inclusions are placeholders. Prices are not published here, so ask on WhatsApp.</p></div>
     <div class="plans">
       <article class="plan rv"><h3>[Plan One]</h3><div class="price">Price: [to be added]</div><ul><li>[Gym floor access]</li><li>[Cardio and strength zone]</li><li>[Basic guidance]</li></ul><a class="btn" href="https://wa.me/919075172194?text=Hi%20Fitness%20Curve%2C%20I%20would%20like%20details%20about%20your%20membership%20plans." target="_blank" rel="noopener">Ask on WhatsApp</a></article>
-      <article class="plan pop rv" style="--d:.08s"><span class="badge">Placeholder pick</span><h3>[Plan Two]</h3><div class="price">Price: [to be added]</div><ul><li>[Everything in Plan One]</li><li>[Group classes]</li><li>[Progress check-ins]</li></ul><a class="btn alt" href="https://wa.me/919075172194?text=Hi%20Fitness%20Curve%2C%20I%20would%20like%20details%20about%20your%20membership%20plans." target="_blank" rel="noopener">Ask on WhatsApp</a></article>
-      <article class="plan rv" style="--d:.16s"><h3>[Plan Three]</h3><div class="price">Price: [to be added]</div><ul><li>[Everything in Plan Two]</li><li>[Personal coaching]</li><li>[Custom goal plan]</li></ul><a class="btn" href="https://wa.me/919075172194?text=Hi%20Fitness%20Curve%2C%20I%20would%20like%20details%20about%20your%20membership%20plans." target="_blank" rel="noopener">Ask on WhatsApp</a></article>
+      <article class="plan pop rv" style="--d:.06s"><span class="badge">Placeholder pick</span><h3>[Plan Two]</h3><div class="price">Price: [to be added]</div><ul><li>[Everything in Plan One]</li><li>[Group classes]</li><li>[Progress check-ins]</li></ul><a class="btn alt" href="https://wa.me/919075172194?text=Hi%20Fitness%20Curve%2C%20I%20would%20like%20details%20about%20your%20membership%20plans." target="_blank" rel="noopener">Ask on WhatsApp</a></article>
+      <article class="plan rv" style="--d:.13s"><h3>[Plan Three]</h3><div class="price">Price: [to be added]</div><ul><li>[Everything in Plan Two]</li><li>[Personal coaching]</li><li>[Custom goal plan]</li></ul><a class="btn" href="https://wa.me/919075172194?text=Hi%20Fitness%20Curve%2C%20I%20would%20like%20details%20about%20your%20membership%20plans." target="_blank" rel="noopener">Ask on WhatsApp</a></article>
     </div>
   </div>
 </section>
 
 <section id="gallery" style="padding-top:0">
   <div class="wrap">
-    <div class="head"><span class="eyebrow rv">Inside the gym</span><h2 class="rv">Photos coming soon.</h2><p class="lead rv">Placeholder tiles. Real photos of the gym will replace these.</p></div>
+    <div class="head"><span class="eyebrow">Inside the gym</span><h2>Photos coming soon.</h2><p class="lead">Placeholder tiles. Real photos of the gym will replace these.</p></div>
     <div class="gal">
-      <div class="tile rv"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-10 170 C40 40 120 40 130 110 S190 160 220 40" fill="none" stroke="#c9ff3b" stroke-width="16" stroke-linecap="round"/></svg><span>[Photo: gym floor]</span></div>
-      <div class="tile rv" style="--d:.05s"><span>[Photo: weights]</span></div>
-      <div class="tile rv" style="--d:.1s"><span>[Photo: cardio]</span></div>
-      <div class="tile rv" style="--d:.05s"><svg viewBox="0 0 100 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="50" cy="60" r="40" fill="none" stroke="#6a2bff" stroke-width="10"/></svg><span>[Photo: class]</span></div>
-      <div class="tile rv"><svg viewBox="0 0 300 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 70 C60 10 120 100 180 40 S260 20 300 60" fill="none" stroke="#6a2bff" stroke-width="10" stroke-linecap="round"/></svg><span style="">[Photo: coaching]</span></div>
-      <div class="tile rv" style="--d:.05s"><span>[Photo: studio]</span></div>
-      <div class="tile rv" style="--d:.1s"><span>[Photo: lounge]</span></div>
-      <div class="tile rv"><span>[Photo: team]</span></div>
+      <div class="tile"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-10 170 C40 40 120 40 130 110 S190 160 220 40" fill="none" stroke="#c9ff3b" stroke-width="16" stroke-linecap="round"/></svg><span>[Photo: gym floor]</span></div>
+      <div class="tile" style="--d:.05s"><span>[Photo: weights]</span></div>
+      <div class="tile" style="--d:.1s"><span>[Photo: cardio]</span></div>
+      <div class="tile" style="--d:.05s"><svg viewBox="0 0 100 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="50" cy="60" r="40" fill="none" stroke="#6a2bff" stroke-width="10"/></svg><span>[Photo: class]</span></div>
+      <div class="tile"><svg viewBox="0 0 300 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 70 C60 10 120 100 180 40 S260 20 300 60" fill="none" stroke="#6a2bff" stroke-width="10" stroke-linecap="round"/></svg><span style="">[Photo: coaching]</span></div>
+      <div class="tile" style="--d:.05s"><span>[Photo: studio]</span></div>
+      <div class="tile" style="--d:.1s"><span>[Photo: lounge]</span></div>
+      <div class="tile"><span>[Photo: team]</span></div>
     </div>
   </div>
 </section>
@@ -442,12 +442,12 @@ footer{padding:40px 0 110px;border-top:2px solid var(--ink);margin-top:80px}
   <div class="wrap">
     <div class="trial">
       <svg class="art2" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="150" fill="none" stroke="#6a2bff" stroke-width="30"/></svg>
-      <div class="rv" style="position:relative">
+      <div style="position:relative">
         <span class="eyebrow">Free trial</span>
         <h2>Try us. No pressure.</h2>
         <p class="lead" style="color:#2c2650">Tell us your name and goal. We will open WhatsApp with your message ready to send. Trial terms to be confirmed by the gym.</p>
       </div>
-      <form id="tform" class="rv" style="--d:.1s" novalidate>
+      <form id="tform" style="--d:.1s" novalidate>
         <div><label for="t-name">Your name</label><input id="t-name" type="text" autocomplete="name" placeholder="Your name" required></div>
         <div><label for="t-goal">Your goal</label><select id="t-goal"><option>Lose fat</option><option>Build muscle</option><option>Get fitter / stamina</option><option>Stay active and healthy</option><option>Not sure yet</option></select></div>
         <div><label for="t-note">Anything else (optional)</label><textarea id="t-note" placeholder="Preferred time, experience level..."></textarea></div>
@@ -461,13 +461,13 @@ footer{padding:40px 0 110px;border-top:2px solid var(--ink);margin-top:80px}
 
 <section id="faq" style="padding-top:0">
   <div class="wrap">
-    <div class="head" style="text-align:center"><span class="eyebrow rv">FAQ</span><h2 class="rv">Quick answers.</h2></div>
+    <div class="head" style="text-align:center"><span class="eyebrow">FAQ</span><h2>Quick answers.</h2></div>
     <div class="faq">
-      <details class="rv"><summary>I have never been to a gym. Is that okay?</summary><div class="ans">Absolutely. Programs are designed for all levels. Ask about a free trial and a coach can walk you through the basics.</div></details>
-      <details class="rv"><summary>What are the timings?</summary><div class="ans">[Timings to be added by the gym.] Message on WhatsApp for current hours.</div></details>
-      <details class="rv"><summary>How much does membership cost?</summary><div class="ans">[Prices to be added.] Use the Ask on WhatsApp button on any plan to get current details.</div></details>
-      <details class="rv"><summary>Do you offer personal training?</summary><div class="ans">[To be confirmed by the gym.] Ask on WhatsApp about one-to-one coaching options.</div></details>
-      <details class="rv"><summary>Where exactly are you?</summary><div class="ans">Near Salunke Vihar Road, Wanowrie, Pune. The full address will be added by the gym. The map below shows the area.</div></details>
+      <details><summary>I have never been to a gym. Is that okay?</summary><div class="ans">Absolutely. Programs are designed for all levels. Ask about a free trial and a coach can walk you through the basics.</div></details>
+      <details><summary>What are the timings?</summary><div class="ans">[Timings to be added by the gym.] Message on WhatsApp for current hours.</div></details>
+      <details><summary>How much does membership cost?</summary><div class="ans">[Prices to be added.] Use the Ask on WhatsApp button on any plan to get current details.</div></details>
+      <details><summary>Do you offer personal training?</summary><div class="ans">[To be confirmed by the gym.] Ask on WhatsApp about one-to-one coaching options.</div></details>
+      <details><summary>Where exactly are you?</summary><div class="ans">Near Salunke Vihar Road, Wanowrie, Pune. The full address will be added by the gym. The map below shows the area.</div></details>
     </div>
   </div>
 </section>
@@ -475,14 +475,14 @@ footer{padding:40px 0 110px;border-top:2px solid var(--ink);margin-top:80px}
 <section id="contact" style="padding-top:0">
   <div class="wrap">
     <div class="contact">
-      <div class="info rv">
+      <div class="info">
         <h3>Come say hello.</h3>
         <p>Near Salunke Vihar Road, Wanowrie, Pune.<br>Full address and hours: [to be added].</p>
         <a class="big" href="tel:+919075172194">+91 90751 72194</a>
         <a class="btn alt" href="https://wa.me/919075172194" target="_blank" rel="noopener">Chat on WhatsApp</a>
         <a class="btn ghost" style="color:#fff" href="tel:+919075172194">Call now</a>
       </div>
-      <div class="map rv" style="--d:.1s"><iframe title="Map of Fitness Curve near Salunke Vihar Road, Wanowrie, Pune" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Fitness+Curve+Salunke+Vihar+Road+Wanowrie+Pune&output=embed"></iframe></div>
+      <div class="map" style="--d:.1s"><iframe title="Map of Fitness Curve near Salunke Vihar Road, Wanowrie, Pune" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Fitness+Curve+Salunke+Vihar+Road+Wanowrie+Pune&output=embed"></iframe></div>
     </div>
   </div>
 </section>
@@ -512,6 +512,8 @@ footer{padding:40px 0 110px;border-top:2px solid var(--ink);margin-top:80px}
   menu.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
 
+  var mqe=document.querySelector('.marquee');
+  if(mqe&&'IntersectionObserver' in window){new IntersectionObserver(function(es){mqe.classList.toggle('off',!es[0].isIntersecting)}).observe(mqe)}
   // reveal
   var els=[].slice.call(document.querySelectorAll('.rv'));
   if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')})}
@@ -531,9 +533,10 @@ footer{padding:40px 0 110px;border-top:2px solid var(--ink);margin-top:80px}
         act=parseFloat(document.getElementById('c-act').value),
         err=document.getElementById('c-err'),out=document.getElementById('c-out');
     if(!(age>=14&&age<=90)||!(h>=100&&h<=230)||!(w>=30&&w<=250)){
-      err.textContent='Please enter a realistic age (14-90), height (100-230 cm) and weight (30-250 kg).';out.hidden=true;return;
+      err.textContent='Please enter a realistic age (14-90), height (100-230 cm) and weight (30-250 kg).';out.hidden=true;
+      ['c-age','c-h','c-w'].forEach(function(id){var el=document.getElementById(id);var v=parseFloat(el.value),lo=+el.min,hi=+el.max;if(!(v>=lo&&v<=hi))el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid');});return;
     }
-    err.textContent='';
+    err.textContent='';['c-age','c-h','c-w'].forEach(function(id){document.getElementById(id).removeAttribute('aria-invalid');});
     var bmi=w/Math.pow(h/100,2);
     var cat=bmi<18.5?'Below typical range':bmi<25?'Typical range':bmi<30?'Above typical range':'Well above typical range';
     var bmr=10*w+6.25*h-5*age+(sex==='m'?5:-161);
@@ -544,7 +547,7 @@ footer{padding:40px 0 110px;border-top:2px solid var(--ink);margin-top:80px}
     document.getElementById('o-rng').textContent='Fat loss ~'+(tdee-400).toLocaleString('en-IN')+' | Gain ~'+(tdee+300).toLocaleString('en-IN');
     var pos=Math.max(0,Math.min(100,((bmi-15)/(40-15))*100));
     out.hidden=false;
-    requestAnimationFrame(function(){document.getElementById('o-mark').style.left=pos+'%'});
+    requestAnimationFrame(function(){var bar=document.querySelector('#c-out .bar');document.getElementById('o-mark').style.transform='translateX('+Math.round(bar.clientWidth*pos/100)+'px)'});
   });
 
   // trial form -> WhatsApp
