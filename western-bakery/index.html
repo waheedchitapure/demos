@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Western Bakery | Bakery in Meeta Nagar, Kondhwa, Pune</title>
+<meta name="description" content="Western Bakery in Meeta Nagar, Kondhwa, Pune. Fresh breads, pastries, and custom cake orders. Enquire on WhatsApp +91 77678 86608.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#b84218">
+<meta property="og:title" content="Western Bakery | Meeta Nagar, Kondhwa, Pune">
+<meta property="og:description" content="Bakery and custom cake orders in Meeta Nagar, Kondhwa, Pune. Message on WhatsApp +91 77678 86608.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Western Bakery">
+<meta property="og:locale" content="en_IN">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23b84218'/%3E%3Cpath d='M16 40c0-10 7-18 16-18s16 8 16 18H16Zm6-18c0-4 4-7 10-7s10 3 10 7M26 26l4 6m6-6l-2 6' stroke='%23fdfaf5' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Bakery",
+  "name": "Western Bakery",
+  "telephone": "+91 77678 86608",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Meeta Nagar, Kondhwa",
+    "addressLocality": "Pune",
+    "addressRegion": "Maharashtra",
+    "addressCountry": "IN"
+  }
+}
+</script>
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root{
+  color-scheme:light;
+  /* Colour tokens */
+  --bg:#fdfaf5;
+  --surface:#ffffff;
+  --surface-alt:#f4ece0;
+  --cocoa:#241710;
+  --line:#e2d6c5;
+  --line-strong:#7a6656;
+  --text:#241710;
+  --muted:#5e4d40;
+  --accent:#b84218;
+  --accent-d:#943310;
+  --accent-ink:#ffffff;
+  --gold:#9a6b25;
+  --ok:#177b3f;
+  --ok-d:#126131;
+  --ok-ink:#ffffff;
+  --err:#b42318;
+
+  /* Typography */
+  --disp:"Playfair Display",Georgia,"Times New Roman",serif;
+  --body:"DM Sans","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --step--1:clamp(.84rem,.82rem + .1vw,.9rem);
+  --step-0:clamp(1rem,.96rem + .2vw,1.0625rem);
+  --step-1:clamp(1.2rem,1.1rem + .5vw,1.45rem);
+  --step-2:clamp(1.5rem,1.3rem + 1vw,2rem);
+  --step-3:clamp(2rem,1.6rem + 2vw,3rem);
+  --step-4:clamp(2.5rem,1.8rem + 3.8vw,4.5rem);
+
+  /* Spacing, radius, shadow */
+  --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--s-8:64px;--s-9:96px;--s-10:128px;
+  --r-sm:8px;--r-md:14px;--r-lg:22px;
+  --shadow:0 18px 46px -20px rgb(36 23 16 / .18);
+
+  /* Motion */
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ease-move:cubic-bezier(.77,0,.175,1);
+  --ease-sheet:cubic-bezier(.32,.72,0,1);
+  --t-press:140ms;--t-hover:180ms;--t-ui:240ms;--t-sheet:420ms;--t-hero:800ms;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:92px;-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--body);
+  font-size:var(--step-0);
+  line-height:1.6;
+  overflow-x:clip;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{
+  font-family:var(--disp);
+  font-weight:700;
+  line-height:1.08;
+  letter-spacing:-.01em;
+  text-wrap:balance;
+}
+p{text-wrap:pretty;max-width:65ch;line-height:1.6}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+.skip{
+  position:absolute;left:-9999px;top:8px;
+  background:var(--accent);color:var(--accent-ink);
+  padding:10px 18px;border-radius:var(--r-sm);font-weight:600;z-index:300;
+}
+.skip:focus{left:12px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+section{padding-block:clamp(var(--s-8),9vw,var(--s-10));position:relative}
+
+/* Scroll moment 1: top scroll progress bar */
+.progress{
+  position:fixed;inset:0 0 auto 0;height:3px;
+  background:var(--accent);
+  transform-origin:0 50%;transform:scaleX(0);
+  animation:grow linear both;
+  animation-timeline:scroll(root);
+  z-index:250;pointer-events:none;
+}
+@keyframes grow{to{transform:scaleX(1)}}
+@supports not (animation-timeline:scroll()){.progress{display:none}}
+
+/* Sample banner */
+.banner{
+  background:var(--cocoa);color:#fdfaf5;
+  text-align:center;font-size:var(--step--1);font-weight:500;
+  padding:var(--s-2) var(--s-4);line-height:1.4;
+}
+
+/* Placeholder badge */
+.ph{
+  display:inline-block;
+  background:var(--surface-alt);
+  border:1px dashed var(--gold);
+  color:#5c3d10;
+  border-radius:var(--r-sm);
+  padding:2px 8px;
+  font-family:var(--body);
+  font-size:var(--step--1);
+  font-weight:500;
+  line-height:1.4;
+}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);
+  min-height:48px;padding:12px 24px;
+  border-radius:var(--r-sm);
+  font-weight:600;font-size:var(--step-0);
+  border:1.5px solid transparent;
+  transition:transform var(--t-press) var(--ease-out),background-color var(--t-hover) ease,border-color var(--t-hover) ease,color var(--t-hover) ease,box-shadow var(--t-hover) ease;
+}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-wa{background:var(--ok);color:var(--ok-ink)}
+.btn-outline{border-color:var(--line-strong);color:var(--text);background:transparent}
+@media(hover:hover) and (pointer:fine){
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary:hover{background:var(--accent-d);box-shadow:0 10px 24px -12px rgb(184 66 24 / .5)}
+  .btn-wa:hover{background:var(--ok-d);box-shadow:0 10px 24px -12px rgb(23 123 63 / .45)}
+  .btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:120;
+  border-bottom:1px solid transparent;
+  transition:border-color var(--t-hover) ease;
+}
+.site-header::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:rgb(253 250 245 / .92);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.site-header.shrunk{border-color:var(--line)}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);
+  padding-block:12px;
+  transition:padding var(--t-ui) var(--ease-out);
+}
+.site-header.shrunk .header-inner{padding-block:8px}
+.logo{
+  display:flex;align-items:center;gap:var(--s-3);
+  font-family:var(--disp);font-size:1.45rem;font-weight:700;line-height:1.05;
+  color:var(--text);min-height:44px;
+}
+.logo-mark{width:36px;height:36px;flex-shrink:0}
+.nav-desktop{display:flex;align-items:center;gap:var(--s-6)}
+.nav-list{display:flex;align-items:center;gap:var(--s-5);list-style:none}
+.nav-link{
+  font-weight:500;color:var(--muted);padding:10px 2px;position:relative;display:inline-flex;align-items:center;
+  min-height:44px;transition:color var(--t-hover) ease;
+}
+.nav-link::after{
+  content:"";position:absolute;left:0;right:0;bottom:8px;height:2px;
+  background:var(--accent);transform:scaleX(0);transform-origin:left;
+  transition:transform var(--t-hover) var(--ease-out);
+}
+@media(hover:hover) and (pointer:fine){
+  .nav-link:hover{color:var(--text)}
+  .nav-link:hover::after{transform:scaleX(1)}
+}
+.nav-cta{min-height:44px;padding:10px 18px;font-size:var(--step--1)}
+
+.burger{
+  display:none;width:48px;height:48px;border-radius:var(--r-sm);
+  border:1.5px solid var(--line-strong);
+  align-items:center;justify-content:center;flex-direction:column;gap:5px;
+  position:relative;z-index:160;
+}
+.burger span{
+  width:20px;height:2px;background:var(--text);
+  transition:transform var(--t-ui) var(--ease-out),opacity var(--t-hover) ease;
+}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+.mobile-menu{
+  position:fixed;inset:0;z-index:150;
+  background:var(--bg);
+  display:flex;flex-direction:column;justify-content:center;gap:var(--s-5);
+  padding:var(--s-8) var(--s-5);
+  opacity:0;visibility:hidden;transform:translateY(-12px);
+  transition:opacity var(--t-sheet) var(--ease-sheet),transform var(--t-sheet) var(--ease-sheet),visibility 0s linear var(--t-sheet);
+}
+.mobile-menu.open{
+  opacity:1;visibility:visible;transform:none;
+  transition:opacity var(--t-sheet) var(--ease-sheet),transform var(--t-sheet) var(--ease-sheet),visibility 0s linear 0s;
+}
+.mobile-menu a{
+  font-family:var(--disp);font-size:var(--step-3);font-weight:700;
+  padding:var(--s-2) 0;border-bottom:1px solid var(--line);min-height:48px;display:flex;align-items:center;
+}
+.mobile-menu .btn{margin-top:var(--s-3);width:100%;font-family:var(--body);font-size:var(--step-0);border-bottom:0}
+
+/* Hero */
+.hero{
+  min-height:clamp(540px,78svh,760px);
+  display:flex;align-items:center;
+  padding-block:clamp(var(--s-6),6vw,var(--s-8));
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.15fr .85fr;
+  gap:clamp(var(--s-6),5vw,var(--s-8));align-items:center;
+}
+.hero-place{
+  font-size:var(--step--1);font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:var(--s-3);
+}
+.hero h1{font-size:var(--step-4);margin-bottom:var(--s-4)}
+.hero-sub{font-size:var(--step-1);color:var(--muted);margin-bottom:var(--s-6);max-width:48ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:var(--s-3)}
+.hero-art{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--r-lg);
+  padding:var(--s-6);
+  box-shadow:var(--shadow);
+  aspect-ratio:4/4;
+  max-width:440px;width:100%;justify-self:end;
+  display:grid;place-items:center;
+}
+.hero-art svg{width:100%;height:100%}
+
+.js .hero [data-in]{
+  opacity:0;transform:translateY(14px);
+  animation:heroIn var(--t-hero) var(--ease-out) forwards;
+  animation-delay:calc(var(--i,0) * 70ms);
+}
+@keyframes heroIn{to{opacity:1;transform:none}}
+@media (scripting:none){.hero [data-in]{opacity:1;transform:none;animation:none}}
+
+/* Section heads */
+.sec-head{max-width:66ch;margin-bottom:var(--s-7)}
+.sec-head h2{font-size:var(--step-3);margin-bottom:var(--s-3)}
+.sec-head p{color:var(--muted)}
+
+/* Scroll moment 2: Horizontal snap scroller for bakery highlights */
+.rail-sec{background:var(--surface-alt);border-bottom:1px solid var(--line)}
+.snap-rail{
+  display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,30%);
+  gap:var(--s-5);
+  overflow-x:auto;scroll-snap-type:x mandatory;
+  padding-bottom:var(--s-4);
+  scrollbar-color:var(--accent) var(--line);
+}
+.rail-card{
+  scroll-snap-align:start;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--r-md);
+  padding:var(--s-5);
+  display:flex;flex-direction:column;justify-content:space-between;gap:var(--s-3);
+}
+.rail-card h3{font-size:var(--step-2);margin-bottom:var(--s-2)}
+.rail-card p{color:var(--muted);font-size:var(--step--1)}
+
+/* Menu section */
+.menu-sec{background:var(--surface);border-bottom:1px solid var(--line)}
+.tabs{display:flex;flex-wrap:wrap;gap:var(--s-2);margin-bottom:var(--s-6)}
+.tab-btn{
+  min-height:44px;padding:10px 18px;
+  border-radius:var(--r-sm);border:1px solid var(--line);
+  color:var(--muted);font-weight:500;
+  transition:background-color var(--t-hover) ease,color var(--t-hover) ease,border-color var(--t-hover) ease,transform var(--t-press) var(--ease-out);
+}
+.tab-btn:active{transform:scale(.97)}
+.tab-btn[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+@media(hover:hover) and (pointer:fine){
+  .tab-btn:not([aria-selected="true"]):hover{border-color:var(--line-strong);color:var(--text)}
+}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-5)}
+.menu-card{
+  background:var(--bg);border:1px solid var(--line);border-radius:var(--r-md);
+  padding:var(--s-5);display:flex;flex-direction:column;justify-content:space-between;gap:var(--s-4);
+}
+.menu-card-inner{transition:transform var(--t-hover) var(--ease-out)}
+@media(hover:hover) and (pointer:fine){
+  .menu-card:hover .menu-card-inner{transform:translateY(-2px)}
+}
+.menu-cat{font-size:var(--step--1);color:var(--accent);font-weight:600;margin-bottom:var(--s-1)}
+.menu-card h3{font-size:var(--step-2);margin-bottom:var(--s-2)}
+.menu-card p{color:var(--muted);font-size:var(--step--1);margin-bottom:var(--s-3)}
+.menu-card-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);
+  padding-top:var(--s-3);border-top:1px solid var(--line);
+}
+.menu-ask{
+  font-size:var(--step--1);font-weight:600;color:var(--accent);
+  min-height:44px;display:inline-flex;align-items:center;
+}
+.enquiry-bar{
+  margin-top:var(--s-6);padding:var(--s-4) var(--s-5);
+  background:var(--surface-alt);border:1px solid var(--line);border-radius:var(--r-md);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-4);
+}
+.enquiry-bar p{font-weight:500;color:var(--text);margin:0}
+
+/* Scroll moment 3: Gallery with clip-path reveal */
+.gallery-sec{background:var(--bg);border-bottom:1px solid var(--line)}
+.gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s-5)}
+.photo-tile{
+  aspect-ratio:4/3;background:var(--surface-alt);
+  border:1px dashed var(--gold);border-radius:var(--r-md);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:var(--s-2);padding:var(--s-5);text-align:center;
+}
+.photo-tile strong{font-family:var(--disp);font-size:var(--step-2);color:var(--text)}
+.photo-tile span{font-size:var(--step--1);color:var(--muted)}
+.js .reveal{clip-path:inset(0 0 100% 0);transition:clip-path 700ms var(--ease-out)}
+.js .reveal.is-in{clip-path:inset(0)}
+
+/* Deliberate Brand Band (Oven Terracotta) */
+.brand-band{background:var(--accent);color:var(--accent-ink)}
+.brand-band .sec-head p{color:#fce8e0}
+.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-5)}
+.trust-item{border-top:1px solid rgb(255 255 255 / .32);padding-top:var(--s-4)}
+.trust-item h3{font-size:var(--step-2);margin-bottom:var(--s-2);color:#fff}
+.trust-item p{color:#fce8e0;margin-bottom:var(--s-3)}
+.trust-item .ph{background:rgb(255 255 255 / .14);border-color:rgb(255 255 255 / .5);color:#fff}
+
+/* FAQ accordion */
+.faq-list{max-width:780px;display:grid;gap:var(--s-3)}
+.faq-item{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md)}
+.faq-q{
+  width:100%;text-align:left;padding:var(--s-4) var(--s-5);min-height:56px;
+  display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);
+  font-family:var(--disp);font-size:var(--step-1);font-weight:700;color:var(--text);
+}
+.faq-icon{width:20px;height:20px;flex-shrink:0;transition:transform var(--t-ui) var(--ease-out)}
+.faq-q[aria-expanded="true"] .faq-icon{transform:rotate(45deg)}
+.faq-a-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--t-ui) var(--ease-out)}
+.faq-item.open .faq-a-wrap{grid-template-rows:1fr}
+.faq-a{overflow:hidden}
+.faq-a p{padding:0 var(--s-5) var(--s-4);color:var(--muted)}
+
+/* Contact & Custom Cake Enquiry Form */
+.contact-sec{background:var(--surface);border-top:1px solid var(--line)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-7);align-items:start}
+.form-card{background:var(--bg);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s-6)}
+.form-card h3{font-size:var(--step-2);margin-bottom:var(--s-2)}
+.form-card > p{color:var(--muted);margin-bottom:var(--s-5)}
+.field{display:grid;gap:var(--s-2);margin-bottom:var(--s-4)}
+.field label{font-weight:600;font-size:var(--step--1)}
+.field input,.field textarea{
+  width:100%;min-height:48px;padding:10px 14px;
+  background:var(--surface);border:1.5px solid var(--line-strong);
+  border-radius:var(--r-sm);color:var(--text);
+  transition:border-color var(--t-hover) ease;
+}
+.field textarea{min-height:96px;resize:vertical}
+.field input:focus,.field textarea:focus{border-color:var(--accent)}
+.err-msg{color:var(--err);font-size:var(--step--1);font-weight:500;min-height:1.2em}
+.form-status{margin-top:var(--s-3);font-size:var(--step--1);color:var(--ok);font-weight:500}
+.form-status a{text-decoration:underline}
+
+.info-stack{display:grid;gap:var(--s-5)}
+.info-block{display:grid;gap:var(--s-2)}
+.info-block h3{font-size:var(--step-1)}
+.info-actions{display:flex;flex-wrap:wrap;gap:var(--s-3);margin-top:var(--s-2)}
+.map-frame{width:100%;aspect-ratio:16/10;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface-alt)}
+
+/* Footer */
+footer{background:var(--cocoa);color:#efe7dc;padding-block:var(--s-7)}
+.footer-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-4)}
+.footer-inner p{font-size:var(--step--1);color:#d7cbbd;max-width:none}
+
+/* Floating WhatsApp button */
+.wa-float{
+  position:fixed;right:20px;bottom:20px;z-index:110;
+  min-height:48px;padding:12px 18px;border-radius:var(--r-sm);
+  background:var(--ok);color:var(--ok-ink);font-weight:600;font-size:var(--step--1);
+  display:inline-flex;align-items:center;gap:8px;
+  box-shadow:0 12px 28px -8px rgb(36 23 16 / .35);
+  transition:transform var(--t-press) var(--ease-out),opacity var(--t-ui) var(--ease-out);
+}
+.wa-float:active{transform:scale(.97)}
+.wa-float.hidden{opacity:0;pointer-events:none;transform:translateY(12px)}
+
+@media (max-width:960px){
+  .hero-grid,.contact-grid{grid-template-columns:1fr}
+  .hero-art{justify-self:start;max-width:360px}
+  .menu-grid,.trust-grid{grid-template-columns:repeat(2,1fr)}
+  .snap-rail{grid-auto-columns:minmax(260px,46%)}
+}
+@media (max-width:760px){
+  .nav-desktop{display:none}
+  .burger{display:flex}
+  .menu-grid,.gallery-grid,.trust-grid{grid-template-columns:1fr}
+  .snap-rail{grid-auto-columns:82%}
+  .hero{min-height:auto;padding-block:var(--s-7)}
+  .hero-actions .btn,.info-actions .btn,.form-card .btn{width:100%}
+  body{padding-bottom:84px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+  .js .reveal{clip-path:none}
+}
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="banner" role="note">
+  Sample website prepared for Western Bakery. Photos, timings and prices to be added.
+</div>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="Western Bakery home">
+      <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <rect width="40" height="40" rx="8" fill="#b84218"/>
+        <path d="M9 26c0-7 5-12 11-12s11 5 11 12H9Zm4-12c0-3 3-5 7-5s7 2 7 5M16 17l2.5 4M22 17l-1.5 4" stroke="#fdfaf5" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Western Bakery</span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Primary">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="#highlights">Specialties</a></li>
+        <li><a class="nav-link" href="#menu">Menu</a></li>
+        <li><a class="nav-link" href="#gallery">Gallery</a></li>
+        <li><a class="nav-link" href="#contact">Cake Order</a></li>
+      </ul>
+      <a class="btn btn-wa nav-cta" href="https://wa.me/917767886608?text=Hi%20Western%20Bakery%2C%20I%20would%20like%20to%20enquire." target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+
+    <button class="burger" id="burgerBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Mobile navigation" hidden>
+  <a href="#highlights">Specialties</a>
+  <a href="#menu">Menu</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#faq">FAQ</a>
+  <a href="#contact">Cake Order &amp; Contact</a>
+  <a class="btn btn-wa" href="https://wa.me/917767886608?text=Hi%20Western%20Bakery%2C%20I%20would%20like%20to%20enquire." target="_blank" rel="noopener">Message on WhatsApp</a>
+</div>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="hero-place" data-in style="--i:0">Meeta Nagar, Kondhwa, Pune</p>
+        <h1 data-in style="--i:1">Bakery in Meeta Nagar, Kondhwa, Pune</h1>
+        <p class="hero-sub" data-in style="--i:2">Freshly baked loaves, counter pastries, and custom cake orders on WhatsApp. Confirm today's availability and timings directly with us.</p>
+        <div class="hero-actions" data-in style="--i:3">
+          <a class="btn btn-wa" href="https://wa.me/917767886608?text=Hi%20Western%20Bakery%2C%20I%20would%20like%20to%20order%20or%20enquire%20about%20cakes." target="_blank" rel="noopener">Order on WhatsApp</a>
+          <a class="btn btn-outline" href="tel:+917767886608">Call +91 77678 86608</a>
+        </div>
+      </div>
+
+      <div class="hero-art" data-in style="--i:2">
+        <svg viewBox="0 0 360 360" aria-hidden="true" focusable="false">
+          <!-- Warm bakery arch backdrop -->
+          <circle cx="180" cy="180" r="138" fill="#f4ece0" stroke="#9a6b25" stroke-width="1.8" stroke-dasharray="6 6"/>
+          <!-- Tiered cake silhouette -->
+          <rect x="92" y="210" width="176" height="62" rx="10" fill="#b84218"/>
+          <rect x="118" y="156" width="124" height="54" rx="8" fill="#241710"/>
+          <!-- Frosting scallop lines -->
+          <path d="M92 222c14 10 28 10 44 0s30-10 44 0 28 10 44 0 28-10 44 0" fill="none" stroke="#fdfaf5" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M118 168c12 8 24 8 31 0s19-8 31 0 19 8 31 0 19-8 31 0" fill="none" stroke="#f4ece0" stroke-width="3" stroke-linecap="round"/>
+          <!-- Topper candle/spark -->
+          <line x1="180" y1="124" x2="180" y2="156" stroke="#9a6b25" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="180" cy="112" r="7" fill="#b84218"/>
+          <!-- Cake stand base -->
+          <path d="M72 272h216M156 272l-10 26h68l-10-26" stroke="#241710" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scroll moment 2: Horizontal snap scroller -->
+  <section class="rail-sec" id="highlights">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Counter &amp; Cake Highlights</h2>
+        <p>Swipe or scroll sideways to browse sample bakery categories. Replace with your signature items.</p>
+      </div>
+
+      <div class="snap-rail" role="region" aria-label="Bakery highlights">
+        <article class="rail-card">
+          <div>
+            <h3>Celebration Cakes</h3>
+            <p>Sample category — add available weights, eggless options, and advance notice timing.</p>
+          </div>
+          <span class="ph">Add starting price</span>
+        </article>
+        <article class="rail-card">
+          <div>
+            <h3>Daily Breads &amp; Pav</h3>
+            <p>Sample category — confirm morning and evening fresh-oven batch timings.</p>
+          </div>
+          <span class="ph">Add batch timings</span>
+        </article>
+        <article class="rail-card">
+          <div>
+            <h3>Pastries &amp; Tea Cakes</h3>
+            <p>Sample category — list counter flavours and slice options available today.</p>
+          </div>
+          <span class="ph">Add flavours &amp; prices</span>
+        </article>
+        <article class="rail-card">
+          <div>
+            <h3>Puffs &amp; Savouries</h3>
+            <p>Sample category — confirm veg and non-veg baked snacks at the counter.</p>
+          </div>
+          <span class="ph">Add item list</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu-sec" id="menu">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Sample Bakery Menu</h2>
+        <p>Filter by category and add items to send one combined enquiry on WhatsApp.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Bakery menu categories">
+        <button class="tab-btn" role="tab" type="button" aria-selected="true" data-cat="all">All items</button>
+        <button class="tab-btn" role="tab" type="button" aria-selected="false" data-cat="cakes">Cakes &amp; Pastries</button>
+        <button class="tab-btn" role="tab" type="button" aria-selected="false" data-cat="breads">Breads &amp; Buns</button>
+        <button class="tab-btn" role="tab" type="button" aria-selected="false" data-cat="snacks">Savouries</button>
+      </div>
+
+      <div class="menu-grid">
+        <article class="menu-card" data-cat="cakes">
+          <div class="menu-card-inner">
+            <p class="menu-cat">Cakes &amp; Pastries</p>
+            <h3>Custom Celebration Cake</h3>
+            <p>Sample item — confirm flavours, weights, and custom message options.</p>
+            <span class="ph">Add price per kg</span>
+          </div>
+          <div class="menu-card-foot">
+            <a class="menu-ask" href="https://wa.me/917767886608?text=Hi%20Western%20Bakery%2C%20I%20want%20to%20enquire%20about%20a%20custom%20cake." target="_blank" rel="noopener">Ask on WhatsApp</a>
+            <button class="btn btn-outline add-item" type="button" data-item="Custom Cake">Add to enquiry</button>
+          </div>
+        </article>
+
+        <article class="menu-card" data-cat="cakes">
+          <div class="menu-card-inner">
+            <p class="menu-cat">Cakes &amp; Pastries</p>
+            <h3>Counter Pastries</h3>
+            <p>Sample item — confirm today's chilled pastry flavours.</p>
+            <span class="ph">Add price</span>
+          </div>
+          <div class="menu-card-foot">
+            <a class="menu-ask" href="https://wa.me/917767886608?text=Hi%20Western%20Bakery%2C%20which%20pastries%20are%20available%20today%3F" target="_blank" rel="noopener">Ask on WhatsApp</a>
+            <button class="btn btn-outline add-item" type="button" data-item="Counter Pastries">Add to enquiry</button>
+          </div>
+        </article>
+
+        <article class="menu-card" data-cat="breads">
+          <div class="menu-card-inner">
+            <p class="menu-cat">Breads &amp; Buns</p>
+            <h3>Fresh Loaf &amp; Sandwich Bread</h3>
+            <p>Sample item — add loaf sizes and whole-wheat options.</p>
+            <span class="ph">Add price</span>
+          </div>
+          <div class="menu-card-foot">
+            <a class="menu-ask" href="https://wa.me/917767886608?text=Hi%20Western%20Bakery%2C%20is%20fresh%20bread%20available%20now%3F" target="_blank" rel="noopener">Ask on WhatsApp</a>
+            <button class="btn btn-outline add-item" type="button" data-item="Fresh Bread">Add to enquiry</button>
+          </div>
+        </article>
+
+        <article class="menu-card" data-cat="breads">
+          <div class="menu-card-inner">
+            <p class="menu-cat">Breads &amp; Buns</p>
+            <h3>Ladi Pav &amp; Sweet Buns</h3>
+            <p>Sample item — confirm pack size and batch timings.</p>
+            <span class="ph">Add price</span>
+          </div>
+          <div class="menu-card-foot">
+            <a class="menu-ask" href="https://wa.me/917767886608?text=Hi%20Western%20Bakery%2C%20are%20ladi%20pav%20and%20buns%20available%3F" target="_blank" rel="noopener">Ask on WhatsApp</a>
+            <button class="btn btn-outline add-item" type="button" data-item="Ladi Pav & Buns">Add to enquiry</button>
+          </div>
+        </article>
+
+        <article class="menu-card" data-cat="snacks">
+          <div class="menu-card-inner">
+            <p class="menu-cat">Savouries</p>
+            <h3>Baked Puffs &amp; Patties</h3>
+            <p>Sample item — add fillings and fresh-tray timings.</p>
+            <span class="ph">Add price</span>
+          </div>
+          <div class="menu-card-foot">
+            <a class="menu-ask" href="https://wa.me/917767886608?text=Hi%20Western%20Bakery%2C%20what%20puffs%20are%20fresh%20today%3F" target="_blank" rel="noopener">Ask on WhatsApp</a>
+            <button class="btn btn-outline add-item" type="button" data-item="Baked Puffs">Add to enquiry</button>
+          </div>
+        </article>
+
+        <article class="menu-card" data-cat="snacks">
+          <div class="menu-card-inner">
+            <p class="menu-cat">Savouries</p>
+            <h3>Bakery Biscuits &amp; Khari</h3>
+            <p>Sample item — add pack weights and varieties.</p>
+            <span class="ph">Add price</span>
+          </div>
+          <div class="menu-card-foot">
+            <a class="menu-ask" href="https://wa.me/917767886608?text=Hi%20Western%20Bakery%2C%20please%20share%20biscuit%20and%20khari%20options." target="_blank" rel="noopener">Ask on WhatsApp</a>
+            <button class="btn btn-outline add-item" type="button" data-item="Biscuits & Khari">Add to enquiry</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="enquiry-bar">
+        <p id="enquirySummary">Selected items: none yet. Pick items above to send one WhatsApp enquiry.</p>
+        <a class="btn btn-wa" id="enquirySend" href="https://wa.me/917767886608?text=Hi%20Western%20Bakery%2C%20I%20would%20like%20to%20ask%20about%20today%27s%20menu." target="_blank" rel="noopener">Send Enquiry on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scroll moment 3: Clip-path gallery reveal -->
+  <section class="gallery-sec" id="gallery">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Bakery Gallery</h2>
+        <p>Fixed-ratio frames ready for your real counter, cake, and storefront photographs.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="photo-tile reveal">
+          <strong>Your photo here</strong>
+          <span>Storefront in Meeta Nagar, Kondhwa</span>
+        </div>
+        <div class="photo-tile reveal">
+          <strong>Your photo here</strong>
+          <span>Celebration &amp; birthday cakes</span>
+        </div>
+        <div class="photo-tile reveal">
+          <strong>Your photo here</strong>
+          <span>Fresh bread &amp; pav counter</span>
+        </div>
+        <div class="photo-tile reveal">
+          <strong>Your photo here</strong>
+          <span>Pastries &amp; biscuit display</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="brand-band" aria-label="Bakery details to confirm">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Before Going Live</h2>
+        <p>No timings, prices, or ratings are guessed here. Confirm these details to complete your site.</p>
+      </div>
+
+      <div class="trust-grid">
+        <div class="trust-item">
+          <h3>Opening Timings</h3>
+          <p>Daily shop hours and fresh-batch timings.</p>
+          <span class="ph">Add opening hours</span>
+        </div>
+        <div class="trust-item">
+          <h3>Google Profile Link</h3>
+          <p>Connect your verified Google Business Profile.</p>
+          <span class="ph">Add Google profile link</span>
+        </div>
+        <div class="trust-item">
+          <h3>FSSAI Registration</h3>
+          <p>Add your food safety licence number if applicable.</p>
+          <span class="ph">Add FSSAI number</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Common Questions</h2>
+        <p>Helpful answers for walk-in customers and cake orders in Kondhwa.</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>How far in advance should I order a custom cake?</span>
+            <svg class="faq-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <div class="faq-a-wrap">
+            <div class="faq-a">
+              <p><span class="ph">Add advance order notice (e.g. same-day / 1 day prior)</span> — message +91 77678 86608 on WhatsApp to check.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>Are eggless cakes available?</span>
+            <svg class="faq-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <div class="faq-a-wrap">
+            <div class="faq-a">
+              <p><span class="ph">Confirm eggless cake &amp; pastry availability</span></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>Where is Western Bakery located?</span>
+            <svg class="faq-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <div class="faq-a-wrap">
+            <div class="faq-a">
+              <p>In Meeta Nagar, Kondhwa, Pune. <span class="ph">Add shop number &amp; landmark</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-sec" id="contact">
+    <div class="wrap contact-grid">
+      <div class="form-card">
+        <h3>Cake &amp; Bakery WhatsApp Order</h3>
+        <p>Enter your details below to send a pre-filled WhatsApp message to Western Bakery.</p>
+
+        <form id="enquiryForm" novalidate>
+          <div class="field">
+            <label for="custName">Your name</label>
+            <input id="custName" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="custPhone">Phone number</label>
+            <input id="custPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
+          </div>
+          <div class="field">
+            <label for="custNote">Cake or item details (flavour, weight, date)</label>
+            <textarea id="custNote" name="note" placeholder="Flavour, weight, pickup date, or counter items"></textarea>
+          </div>
+          <p class="err-msg" id="formError" role="alert" aria-live="polite"></p>
+          <button class="btn btn-wa" type="submit">Send Order on WhatsApp</button>
+          <p class="form-status" id="formStatus" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div class="info-stack">
+        <div class="info-block">
+          <h3>Address</h3>
+          <p>Western Bakery, Meeta Nagar, Kondhwa, Pune</p>
+          <div><span class="ph">Add shop number, lane &amp; pincode</span></div>
+        </div>
+
+        <div class="info-block">
+          <h3>Timings</h3>
+          <div><span class="ph">Add daily opening &amp; closing hours</span></div>
+        </div>
+
+        <div class="info-block">
+          <h3>Phone &amp; WhatsApp</h3>
+          <div class="info-actions">
+            <a class="btn btn-wa" href="https://wa.me/917767886608?text=Hi%20Western%20Bakery%2C%20I%20have%20an%20enquiry." target="_blank" rel="noopener">WhatsApp +91 77678 86608</a>
+            <a class="btn btn-outline" href="tel:+917767886608">Call +91 77678 86608</a>
+          </div>
+        </div>
+
+        <iframe class="map-frame" loading="lazy" title="Map of Western Bakery, Meeta Nagar, Kondhwa, Pune" src="https://www.google.com/maps?q=Western+Bakery+Meeta+Nagar+Kondhwa+Pune&amp;output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <p><strong>Western Bakery</strong> — Meeta Nagar, Kondhwa, Pune</p>
+    <p>Sample website preview. Replace placeholders before launch.</p>
+  </div>
+</footer>
+
+<a class="wa-float" id="waFloat" href="https://wa.me/917767886608?text=Hi%20Western%20Bakery%2C%20I%20would%20like%20to%20enquire." target="_blank" rel="noopener" aria-label="Message Western Bakery on WhatsApp">
+  <span>WhatsApp</span>
+</a>
+
+<script>
+(function(){
+  const header = document.getElementById('siteHeader');
+  const burger = document.getElementById('burgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const waFloat = document.getElementById('waFloat');
+  const form = document.getElementById('enquiryForm');
+
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('shrunk', window.scrollY > 24);
+  }, { passive: true });
+
+  let lastFocused = null;
+  const setMenuOpen = (open) => {
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    if (open) {
+      lastFocused = document.activeElement;
+      mobileMenu.hidden = false;
+      requestAnimationFrame(() => mobileMenu.classList.add('open'));
+      const firstLink = mobileMenu.querySelector('a');
+      if (firstLink) firstLink.focus();
+    } else {
+      mobileMenu.classList.remove('open');
+      mobileMenu.hidden = true;
+      if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+    }
+  };
+
+  burger.addEventListener('click', () => setMenuOpen(burger.getAttribute('aria-expanded') !== 'true'));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenuOpen(false)));
+
+  document.addEventListener('keydown', (e) => {
+    if (burger.getAttribute('aria-expanded') !== 'true') return;
+    if (e.key === 'Escape') { setMenuOpen(false); return; }
+    if (e.key === 'Tab') {
+      const focusables = [burger, ...mobileMenu.querySelectorAll('a, button')];
+      const first = focusables[0], last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  // Menu category tabs
+  const tabs = document.querySelectorAll('.tab-btn');
+  const cards = document.querySelectorAll('.menu-card');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const cat = tab.dataset.cat;
+      tabs.forEach(t => t.setAttribute('aria-selected', String(t === tab)));
+      cards.forEach(card => { card.hidden = cat !== 'all' && card.dataset.cat !== cat; });
+    });
+  });
+
+  // Interactive WhatsApp enquiry builder
+  const selectedItems = new Set();
+  const summaryEl = document.getElementById('enquirySummary');
+  const sendEl = document.getElementById('enquirySend');
+  const updateEnquiryBar = () => {
+    if (selectedItems.size === 0) {
+      summaryEl.textContent = 'Selected items: none yet. Pick items above to send one WhatsApp enquiry.';
+      sendEl.href = 'https://wa.me/917767886608?text=' + encodeURIComponent("Hi Western Bakery, I would like to ask about today's menu.");
+    } else {
+      const list = Array.from(selectedItems).join(', ');
+      summaryEl.textContent = 'Selected items: ' + list;
+      sendEl.href = 'https://wa.me/917767886608?text=' + encodeURIComponent("Hi Western Bakery, I would like to enquire about: " + list + ".");
+    }
+  };
+  document.querySelectorAll('.add-item').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.dataset.item;
+      if (selectedItems.has(item)) {
+        selectedItems.delete(item);
+        btn.textContent = 'Add to enquiry';
+        btn.classList.remove('btn-primary');
+        btn.classList.add('btn-outline');
+      } else {
+        selectedItems.add(item);
+        btn.textContent = 'Added';
+        btn.classList.remove('btn-outline');
+        btn.classList.add('btn-primary');
+      }
+      updateEnquiryBar();
+    });
+  });
+
+  // Gallery clip-path reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && revealEls.length) {
+    const revIo = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          revIo.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2, rootMargin: '0px 0px -10% 0px' });
+    revealEls.forEach(el => revIo.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('is-in'));
+  }
+
+  // Hide floating WhatsApp button when contact form is visible
+  if ('IntersectionObserver' in window && form && waFloat) {
+    const floatIo = new IntersectionObserver((entries) => {
+      entries.forEach(entry => waFloat.classList.toggle('hidden', entry.isIntersecting));
+    }, { threshold: 0.15 });
+    floatIo.observe(form);
+  }
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      item.classList.toggle('open', !expanded);
+    });
+  });
+
+  // Cake & Bakery WhatsApp order form
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('custName').value.trim();
+    const phone = document.getElementById('custPhone').value.trim();
+    const note = document.getElementById('custNote').value.trim();
+    const errEl = document.getElementById('formError');
+    const statusEl = document.getElementById('formStatus');
+    errEl.textContent = '';
+    statusEl.textContent = '';
+
+    if (!name || !phone) {
+      errEl.textContent = 'Please enter your name and phone number.';
+      return;
+    }
+
+    const parts = ["Hi Western Bakery, my name is " + name + " (" + phone + ")."];
+    if (note) parts.push('Order / Enquiry: ' + note);
+    const url = 'https://wa.me/917767886608?text=' + encodeURIComponent(parts.join(' '));
+    window.open(url, '_blank', 'noopener');
+    statusEl.innerHTML = 'WhatsApp message ready: <a href="' + url + '" target="_blank" rel="noopener">Open WhatsApp link</a>';
+  });
+})();
+</script>
+</body>
+</html>
